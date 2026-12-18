@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dulce María · Cuentas</title>
+<meta name="theme-color" content="#FFF6EA">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dulce María">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+html,body{margin:0;height:100%;background:#FFF6EA;overflow:hidden}
+#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font:600 15px system-ui,sans-serif;color:#7a1f2b}
+#ld img{width:120px;height:120px;animation:p 1.4s ease-in-out infinite}
+@keyframes p{50%{transform:scale(1.06)}}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent}
+#off{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:32px;font:600 17px system-ui,sans-serif;color:#7a1f2b;background:#FFF6EA}
+</style>
+</head>
+<body>
+<div id="ld"><img src="logo.png" alt="Dulce María"><span>Abriendo tus cuentas…</span></div>
+<iframe id="app" title="Dulce María · Cuentas" allow="web-share; clipboard-write; fullscreen"></iframe>
+<div id="off">Sin internet.<br>Conéctate para registrar ventas.</div>
+<script>
+var URL_APP="https://obleas-dulcemaria.floot.app";
+var f=document.getElementById("app"),ld=document.getElementById("ld"),off=document.getElementById("off");
+function go(){ if(!navigator.onLine){off.style.display="flex";return;} off.style.display="none"; f.src=URL_APP+(location.hash.indexOf("#/")===0?location.hash.slice(1):""); }
+f.addEventListener("load",function(){ld.style.display="none"});
+addEventListener("online",go);addEventListener("offline",function(){off.style.display="flex"});
+go();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){});
+</script>
+</body>
+</html>
