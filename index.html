@@ -26,7 +26,7 @@ html,body{margin:0;height:100%;background:#FFF6EA;overflow:hidden}
 <iframe id="app" title="Dulce María · Cuentas" allow="web-share; clipboard-write; fullscreen"></iframe>
 <div id="off">Sin internet.<br>Conéctate para registrar ventas.</div>
 <script>
-var URL_APP="https://obleas-dulcemaria.floot.app";
+var URL_APP="https://dulcemaria-cuentas.dulcemaria-cuentas.workers.dev";
 var f=document.getElementById("app"),ld=document.getElementById("ld"),off=document.getElementById("off");
 function go(){ if(!navigator.onLine){off.style.display="flex";return;} off.style.display="none"; f.src=URL_APP+(location.hash.indexOf("#/")===0?location.hash.slice(1):""); }
 f.addEventListener("load",function(){ld.style.display="none"});
